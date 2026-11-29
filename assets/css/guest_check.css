@@ -1,0 +1,355 @@
+/* Стили чека GUEST CHECK для «Cherry Bomb Diner» */
+.guest-check-container {
+    position: relative;
+    width: 100%;
+}
+
+.guest-check-receipt {
+    background: #FFFDF5;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25), 0 2px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+    border: 1px solid #E5DEC9;
+    padding: 24px 20px 24px;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+/* Зубчатый перфорированный верхний край чека */
+.guest-check-receipt::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: radial-gradient(circle, transparent, transparent 50%, #FFFDF5 50%, #FFFDF5 100%);
+    background-size: 16px 16px;
+    background-position: 0 -8px;
+}
+
+.check-header-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 900;
+    color: #2D2520;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 2px dashed #9E1A36;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+}
+
+/* Сводка выбранного столика */
+.check-table-summary {
+    background: #F7F1E1;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 18px;
+    border-left: 4px solid #9E1A36;
+}
+.summary-table-name {
+    font-size: 15px;
+    font-weight: 800;
+    color: #9E1A36;
+}
+.summary-table-details {
+    font-size: 13px;
+    color: #55483F;
+    margin-top: 3px;
+    font-weight: 600;
+}
+
+/* Поля ввода в чеке */
+.check-field-group {
+    margin-bottom: 12px;
+}
+.check-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #4A3E37;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.check-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #D6CCBA;
+    background: #FFFEFA;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #1F1916;
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+textarea.check-input {
+    resize: none;
+    height: 50px;
+}
+.check-input:focus {
+    border-color: #9E1A36;
+    box-shadow: 0 0 0 2px rgba(158, 26, 54, 0.15);
+}
+
+/* Винтажный штамп ПОДТВЕРЖДЕНО с номером брони */
+.confirmed-rubber-stamp {
+    position: absolute;
+    top: 155px;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-13deg) scale(0);
+    border: 4px solid #1B7A3E;
+    color: #1B7A3E;
+    font-size: 22px;
+    font-weight: 900;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    letter-spacing: 2px;
+    border-radius: 9px;
+    background: rgba(255, 253, 245, 0.94);
+    text-align: center;
+    line-height: 1.15;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 20;
+    box-shadow: 0 4px 18px rgba(27, 122, 62, 0.28);
+}
+.confirmed-rubber-stamp.stamped {
+    transform: translate(-50%, -50%) rotate(-13deg) scale(1.12);
+    opacity: 0.96;
+}
+.stamp-sub {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-top: 3px;
+    color: #1B7A3E;
+}
+
+/* Кнопка подтверждения */
+.btn-submit-booking {
+    width: 100%;
+    max-width: 100%;
+    height: 52px;
+    min-height: 52px;
+    margin-top: 16px;
+    padding: 0 20px;
+    background: #9E1A36;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 9999px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    box-shadow: 0 4px 14px rgba(158, 26, 54, 0.4);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+.btn-submit-booking:hover {
+    background: #BA181B;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(158, 26, 54, 0.45);
+}
+
+.btn-submit-booking:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 8px rgba(158, 26, 54, 0.35);
+}
+
+.btn-submit-booking:disabled {
+    background: #9E1A36;
+    color: #FFFFFF;
+    opacity: 1;
+    cursor: pointer;
+}
+
+/* Блок действий после подтверждения бронирования */
+.booking-success-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 16px;
+}
+.btn-check-action {
+    width: 100%;
+    height: 52px;
+    border-radius: 9999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    box-sizing: border-box;
+    font-family: inherit;
+    padding: 0 6px;
+    text-align: center;
+    line-height: 1.2;
+}
+.btn-action-pdf,
+.btn-action-cal {
+    background: #FFFDF5;
+    color: #9E1A36;
+    border: 2px solid #9E1A36;
+    box-shadow: 0 2px 8px rgba(158, 26, 54, 0.15);
+}
+.btn-action-pdf:hover,
+.btn-action-cal:hover {
+    background: #9E1A36;
+    color: #FFF;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(158, 26, 54, 0.3);
+}
+.btn-action-pdf:active,
+.btn-action-cal:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(158, 26, 54, 0.2);
+}
+
+/* Модальное окно выбора календаря */
+.calendar-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+    box-sizing: border-box;
+}
+.calendar-modal-overlay.open {
+    display: flex;
+}
+.calendar-modal-card {
+    background: #FFFDF5;
+    border: 2px solid #9E1A36;
+    border-radius: 12px;
+    padding: 22px 20px 18px;
+    width: 100%;
+    max-width: 360px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    animation: fadeIn 0.2s ease-out;
+}
+.calendar-modal-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: #9E1A36;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+.calendar-modal-desc {
+    font-size: 13px;
+    color: #5C4F46;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+.calendar-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.btn-cal-opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #D8CEBC;
+    background: #FFF;
+    color: #2D2520;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    box-sizing: border-box;
+    width: 100%;
+    text-align: left;
+}
+.btn-cal-opt:hover, .btn-cal-opt:active {
+    background: #FBF5E6;
+    border-color: #9E1A36;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(158, 26, 54, 0.12);
+}
+.cal-opt-icon {
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.cal-opt-icon svg {
+    display: block;
+    width: 28px;
+    height: 28px;
+}
+.cal-opt-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.cal-opt-text strong {
+    font-size: 13.5px;
+    color: #2D2520;
+    font-weight: 800;
+}
+.btn-cal-close {
+    background: transparent;
+    border: none;
+    color: #7E7167;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 6px;
+}
+.btn-cal-close:hover {
+    color: #2D2520;
+    background: rgba(0, 0, 0, 0.05);
+}
+
+/* Мобильная адаптация чека GUEST CHECK */
+@media (max-width: 768px) {
+    .guest-check-receipt {
+        padding: 18px 14px 18px;
+    }
+    .check-header-title {
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+    .check-input {
+        font-size: 16px; /* Предотвращает нежелательный автозум страницы в iOS Safari */
+        padding: 10px 12px;
+    }
+    .btn-submit-booking {
+        height: 48px;
+        font-size: 14px;
+    }
+    .confirmed-rubber-stamp {
+        font-size: 18px;
+        padding: 6px 14px;
+        top: 140px;
+    }
+}

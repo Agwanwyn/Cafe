@@ -1,0 +1,153 @@
+/* Стили интерактивной карты зала «Cherry Bomb Diner» */
+.diner-map-wrapper {
+    background: #362923;
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.5), 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 3px solid #231B17;
+    position: relative;
+    user-select: none;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.diner-floor-canvas {
+    position: relative;
+    width: 100%;
+    max-height: 100%;
+    aspect-ratio: 1376 / 768; /* Точные пропорции 16:9 */
+    background-image: url('../img/diner_floor_map.webp?v=1');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    image-rendering: -webkit-optimize-contrast;
+    margin: auto;
+}
+
+/* Интерактивные кликабельные хотспоты столиков */
+.table-hotspot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    border-radius: 10px;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.25s ease-out;
+}
+.table-hotspot:hover {
+    z-index: 45;
+}
+
+/* 1. Подсветка красным при наведении (Hover) */
+.table-hotspot:not(.disabled):hover {
+    box-shadow: 0 0 22px 6px rgba(255, 30, 60, 0.8);
+    background: rgba(255, 30, 60, 0.15);
+    border: 2px solid rgba(255, 46, 86, 0.8);
+    transform: translate(-50%, -50%) scale(1.04);
+}
+
+/* 2. Выбранный столик (перекрашивается в красный как на Картинке 2, БЕЗ номера) */
+.table-hotspot.selected {
+    background: radial-gradient(circle, rgba(255, 10, 45, 0.6) 0%, rgba(220, 0, 35, 0.45) 60%, rgba(180, 0, 30, 0.25) 100%);
+    box-shadow: 0 0 28px 10px rgba(255, 20, 50, 0.95), 0 0 50px rgba(220, 0, 35, 0.65);
+    border: 2px solid #FF2E56;
+    border-radius: 12px;
+    backdrop-filter: saturate(2) brightness(1.1);
+    transform: translate(-50%, -50%) scale(1.06);
+    animation: cherryNeonPulse 1.6s infinite alternate ease-in-out;
+    z-index: 20;
+}
+
+@keyframes cherryNeonPulse {
+    from {
+        box-shadow: 0 0 22px 6px rgba(255, 20, 50, 0.85), 0 0 35px rgba(220, 0, 35, 0.5);
+    }
+    to {
+        box-shadow: 0 0 36px 12px rgba(255, 20, 50, 1), 0 0 60px rgba(255, 20, 50, 0.85);
+    }
+}
+
+/* 3. Занятый или не подходящий под фильтр столик (становится серым) */
+.table-hotspot.disabled, 
+.table-hotspot.occupied, 
+.table-hotspot.filtered-out {
+    background: rgba(40, 32, 28, 0.58);
+    backdrop-filter: grayscale(100%) brightness(0.60) contrast(0.95);
+    -webkit-backdrop-filter: grayscale(100%) brightness(0.60) contrast(0.95);
+    border-radius: 12px;
+    box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.5);
+    cursor: not-allowed;
+    pointer-events: none;
+    z-index: 8;
+}
+
+.table-hotspot.disabled:hover, 
+.table-hotspot.occupied:hover, 
+.table-hotspot.filtered-out:hover {
+    box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.5);
+    background: rgba(40, 32, 28, 0.58);
+    border: none;
+    transform: translate(-50%, -50%);
+}
+
+/* Всплывающая подсказка при наведении (расположена сверху столика) */
+.hotspot-tooltip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(18, 14, 12, 0.94);
+    color: #FFF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    padding: 5px 11px;
+    border-radius: 6px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    z-index: 50;
+}
+.hotspot-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 4px;
+    border-style: solid;
+    border-color: rgba(18, 14, 12, 0.94) transparent transparent transparent;
+}
+.table-hotspot:hover .hotspot-tooltip {
+    opacity: 1;
+}
+
+/* Мобильная оптимизация карты зала и столиков */
+@media (max-width: 768px) {
+    .diner-map-wrapper {
+        padding: 6px;
+    }
+    /* Увеличение невидимой области нажатия (tap-target) для пальцев */
+    .table-hotspot::after {
+        content: '';
+        position: absolute;
+        top: -8px;
+        left: -8px;
+        right: -8px;
+        bottom: -8px;
+    }
+    .hotspot-tooltip {
+        display: none; /* скрываем ховер-подсказку на смартфонах */
+    }
+}
