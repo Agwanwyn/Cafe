@@ -5,7 +5,7 @@ const path = require('path');
 const url = require('url');
 
 // 1. Конфигурационные константы сервера и правил работы дайнера
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 const SQLITE_DB_FILE = path.join(__dirname, 'diner.db');
 const SCHEMA_FILE = path.join(__dirname, 'config', 'schema.sql');
 const PREP_BUFFER_MINUTES = 30; // Буфер на уборку столика (30 минут)
@@ -506,10 +506,10 @@ server.on('error', (err) => {
 
 // Запуск сервера после готовности SQLite
 initSqliteEngine().then(() => {
-    server.listen(PORT, () => {
-        console.log(`Кафе Cherry Bomb сервер запущен: http://localhost:${PORT} (База данных: SQLite diner.db)`);
-        console.log(`Панель администратора: http://localhost:${PORT}/admin/`);
-        if (process.env.NO_AUTO_OPEN !== '1') {
+    server.listen(PORT, '0.0.0.0', () => {
+        console.log(`Кафе Cherry Bomb сервер запущен на порту ${PORT} (База данных: SQLite diner.db)`);
+        if (process.platform === 'win32' && !process.env.RENDER && process.env.NO_AUTO_OPEN !== '1') {
+            console.log(`Панель администратора: http://localhost:${PORT}/admin/`);
             const { exec } = require('child_process');
             exec(`start http://localhost:${PORT}`);
         }
