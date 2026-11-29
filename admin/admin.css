@@ -1,0 +1,413 @@
+/* Стили панели администратора «Cherry Bomb Diner» */
+:root {
+    --admin-bg: #2B1F1A;
+    --admin-panel-bg: #FBF5E6;
+    --admin-cherry: #9E1A36;
+    --admin-mint: #8EC3B0;
+    --admin-border: #D8CEBC;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--admin-bg);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #2D2520;
+    padding: 12px;
+    overflow-x: hidden;
+}
+
+.admin-wrapper {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    background: var(--admin-panel-bg);
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    overflow: hidden;
+    border: 1px solid #44332B;
+}
+
+/* Шапка панели */
+.admin-header {
+    background: #1F1916;
+    color: #FFF;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.admin-title {
+    font-size: 20px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.btn-nav-back {
+    color: var(--admin-mint);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border: 1px solid var(--admin-mint);
+    padding: 6px 14px;
+    border-radius: 16px;
+    transition: all 0.2s;
+}
+.btn-nav-back:hover {
+    background: var(--admin-mint);
+    color: #1F1916;
+}
+
+/* Панель фильтра даты и быстрой статистики */
+.admin-control-bar {
+    background: var(--admin-mint);
+    padding: 10px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #73A091;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.date-selector-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+}
+.date-selector-group input {
+    padding: 6px 12px;
+    border: 1px solid #fff;
+    border-radius: 14px;
+    font-weight: 700;
+    color: var(--admin-cherry);
+}
+
+.admin-search-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+}
+.admin-search-group input {
+    padding: 6px 12px;
+    border: 1px solid #FFF;
+    border-radius: 14px;
+    font-weight: 700;
+    color: var(--admin-cherry);
+    outline: none;
+    width: 140px;
+    font-size: 13px;
+    background: #FFF;
+}
+.btn-admin-search {
+    background: #4A3E37;
+    color: #FFF;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-admin-search:hover {
+    background: #332B25;
+    transform: translateY(-1px);
+}
+
+/* Анимация подсветки найденной брони */
+@keyframes highlightPulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 30, 60, 0.9); }
+    50% { transform: scale(1.08); box-shadow: 0 0 20px 8px rgba(255, 30, 60, 0.9); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 30, 60, 0); }
+}
+.res-highlighted {
+    animation: highlightPulse 0.8s ease-in-out 3;
+    z-index: 50 !important;
+}
+
+/* Сетка таймлайна («Единая линия времени») с поддержкой горизонтальной прокрутки на мобильных */
+.timeline-section {
+    padding: 12px 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+}
+.timeline-grid-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    background: #FFF;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.timeline-grid-table th {
+    background: #4A3E37;
+    color: #FFF;
+    font-weight: 700;
+    padding: 8px 2px;
+    text-align: center;
+    font-size: 12px;
+    border: 1px solid #3D322C;
+    white-space: nowrap;
+}
+.table-col-header {
+    width: 80px;
+    min-width: 80px;
+    max-width: 80px;
+    text-align: center !important;
+    background: #ECE5D6 !important;
+    color: #332B25 !important;
+    font-weight: 800;
+    padding: 6px 4px !important;
+    border: 1px solid #D8CEBC !important;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Ячейка единой дорожки времени */
+.timeline-track-td {
+    padding: 0 !important;
+    height: 52px;
+    position: relative;
+    border: 1px solid #E8E0D0;
+    background: #FCFAF6;
+}
+.timeline-track {
+    position: relative;
+    width: 100%;
+    height: 52px;
+}
+.timeline-grid-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(14, 1fr);
+    pointer-events: none;
+}
+.grid-hour-cell {
+    border-right: 1px solid #E8E0D0;
+    height: 100%;
+    position: relative;
+}
+.grid-hour-cell::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    border-right: 1px dashed #EDE5D8;
+}
+.grid-hour-cell:last-child {
+    border-right: none;
+}
+
+/* Слой плашек бронирования и уборки */
+.timeline-bars-layer {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+}
+
+/* Единая плашка бронирования */
+.res-timeline-bar {
+    position: absolute;
+    top: 6px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 8px;
+    box-sizing: border-box;
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+    transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+    z-index: 2;
+}
+.res-timeline-bar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.22);
+    filter: brightness(1.03);
+    z-index: 5;
+}
+.bar-title {
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.bar-time {
+    font-size: 10px;
+    font-weight: 600;
+    opacity: 0.85;
+    line-height: 1.1;
+    margin-top: 2px;
+}
+
+/* Цвета статусов */
+.bar-confirmed {
+    background: #FFE8B6;
+    color: #7A4B00;
+    border: 1px solid #FFC857;
+}
+.bar-seated {
+    background: #CFF6D8;
+    color: #0E6B24;
+    border: 1px solid #27C93F;
+}
+.bar-completed {
+    background: #E8E8E8;
+    color: #555;
+    border: 1px solid #CCC;
+}
+.bar-cancelled {
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #FCA5A5;
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+/* Опоздание более чем на 15 минут — толстая заметная обводка */
+.res-timeline-bar.bar-late {
+    border: 3px solid #DC2626 !important;
+    box-shadow: 0 0 0 1px #DC2626, 0 4px 14px rgba(220, 38, 38, 0.45) !important;
+    animation: pulseLateBorder 1.8s infinite ease-in-out;
+    z-index: 6;
+}
+
+@keyframes pulseLateBorder {
+    0%, 100% {
+        box-shadow: 0 0 0 1px #DC2626, 0 3px 8px rgba(220, 38, 38, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.8), 0 5px 18px rgba(220, 38, 38, 0.7);
+    }
+}
+
+/* Блок уборки (30 минут — только фон) */
+.bar-cleaning {
+    position: absolute;
+    top: 6px;
+    height: 40px;
+    border-radius: 6px;
+    padding: 0;
+    box-sizing: border-box;
+    z-index: 1;
+    background: repeating-linear-gradient(45deg, #E0F2FE, #E0F2FE 6px, #BAE6FD 6px, #BAE6FD 12px);
+    border: 1px dashed #38BDF8;
+    cursor: help;
+    transition: filter 0.15s;
+}
+.bar-cleaning:hover {
+    filter: brightness(0.96);
+}
+
+/* Модальное окно управления бронью */
+.admin-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+.admin-modal-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+.admin-modal-card {
+    background: #FFFDF5;
+    padding: 24px;
+    border-radius: 10px;
+    width: 92%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    border: 2px solid #BA181B;
+}
+
+/* Мобильная адаптация панели хостес */
+@media (max-width: 1024px) {
+    .timeline-section {
+        padding: 8px 10px;
+    }
+    .timeline-grid-table {
+        min-width: 920px;
+    }
+    .table-col-header {
+        position: sticky;
+        left: 0;
+        z-index: 10;
+        background: #ECE5D6 !important;
+        box-shadow: 3px 0 8px rgba(0, 0, 0, 0.15);
+    }
+    thead th.table-col-header {
+        z-index: 20;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 4px;
+    }
+    .admin-wrapper {
+        border-radius: 8px;
+    }
+    .admin-header {
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px 12px;
+        text-align: center;
+    }
+    .admin-title {
+        font-size: 15px;
+        justify-content: center;
+        text-align: center;
+        flex-wrap: wrap;
+    }
+    .btn-nav-back {
+        font-size: 12px;
+        padding: 5px 12px;
+        display: inline-block;
+    }
+    .admin-control-bar {
+        padding: 10px 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    .date-selector-group {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .date-selector-group input {
+        width: 155px;
+        font-size: 13px;
+    }
+    .admin-search-group {
+        width: 100%;
+        display: flex;
+        gap: 6px;
+    }
+    .admin-search-group input {
+        flex: 1;
+        width: auto;
+    }
+}
